@@ -14,16 +14,16 @@ import '../styles.css';
 
 import productImage from '../assets/refit-forte.png';
 
-import stocleanGImage from '../assets/products/stoclean-g.jpeg';
-import acticlearImage from '../assets/products/acticlear.jpeg';
-import ayurkamaImage from '../assets/products/ayurkama.jpeg';
-import actiskanImage from '../assets/products/actiskan.jpeg';
-import dynacareTonicImage from '../assets/products/dynacare-tonic.jpeg';
-import femolivDsImage from '../assets/products/femoliv-ds.jpeg';
-import immunoskanImage from '../assets/products/immuno-skan.jpeg';
-import kristoneImage from '../assets/products/kristone.jpeg';
-import relivitImage from '../assets/products/relivit.jpeg';
-import supercountImage from '../assets/products/supercount.jpeg';
+import stocleanGImage from '../assets/products/stoclean-g.webp';
+import acticlearImage from '../assets/products/acticlear.webp';
+import ayurkamaImage from '../assets/products/ayurkama.webp';
+import actiskanImage from '../assets/products/actiskan.webp';
+import dynacareTonicImage from '../assets/products/dynacare-tonic.webp';
+import femolivDsImage from '../assets/products/femoliv-ds.webp';
+import immunoskanImage from '../assets/products/immuno-skan.webp';
+import kristoneImage from '../assets/products/kristone.webp';
+import relivitImage from '../assets/products/relivit.webp';
+import supercountImage from '../assets/products/supercount.webp';
 import urifitImage from '../assets/products/urifit.JPG';
 import wumacareTonicImage from '../assets/products/wumacare-tonic.JPG';
 import zingImage from '../assets/products/zing.JPG';

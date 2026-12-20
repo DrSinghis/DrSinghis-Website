@@ -8,40 +8,40 @@ import {
 } from 'lucide-react';
 
 import refitForteImage from '../assets/refit-forte.png';
-import acticlearCreamImage from '../assets/products/acticlear-cream.jpeg';
-import acticlearSoapImage from '../assets/products/acticlear-soap.jpeg';
-import acticlearImage from '../assets/products/acticlear.jpeg';
-import actiskanImage from '../assets/products/actiskan.jpeg';
-import ayurkamaImage from '../assets/products/ayurkama.jpeg';
-import dardonilImage from '../assets/products/dardonil.jpeg';
-import dermozinCapImage from '../assets/products/dermozin-cap.jpeg';
-import dermozinOilImage from '../assets/products/dermozin-oil.jpeg';
-import dynacareCapImage from '../assets/products/dynacare-cap.jpeg';
+import acticlearCreamImage from '../assets/products/acticlear-cream.webp';
+import acticlearSoapImage from '../assets/products/acticlear-soap.webp';
+import acticlearImage from '../assets/products/acticlear.webp';
+import actiskanImage from '../assets/products/actiskan.webp';
+import ayurkamaImage from '../assets/products/ayurkama.webp';
+import dardonilImage from '../assets/products/dardonil.webp';
+import dermozinCapImage from '../assets/products/dermozin-cap.webp';
+import dermozinOilImage from '../assets/products/dermozin-oil.webp';
+import dynacareCapImage from '../assets/products/dynacare-cap.webp';
 import dynacareGelImage from '../assets/products/dynacare-gel.JPG';
-import dynacareTonicImage from '../assets/products/dynacare-tonic.jpeg';
-import enkuffImage from '../assets/products/enkuff.jpeg';
-import femolivCapImage from '../assets/products/femoliv-cap.jpeg';
-import femolivDsImage from '../assets/products/femoliv-ds.jpeg';
-import femozymeImage from '../assets/products/femozyme.jpeg';
-import immunoskanPlusImage from '../assets/products/immuno-skan-plus.jpeg';
-import immunoskanImage from '../assets/products/immuno-skan.jpeg';
-import kristoneImage from '../assets/products/kristone.jpeg';
-import kufcheImage from '../assets/products/kufche.jpeg';
-import ladooImage from '../assets/products/ladoo.jpeg';
-import nefrotezImage from '../assets/products/nefrotez.jpeg';
+import dynacareTonicImage from '../assets/products/dynacare-tonic.webp';
+import enkuffImage from '../assets/products/enkuff.webp';
+import femolivCapImage from '../assets/products/femoliv-cap.webp';
+import femolivDsImage from '../assets/products/femoliv-ds.webp';
+import femozymeImage from '../assets/products/femozyme.webp';
+import immunoskanPlusImage from '../assets/products/immuno-skan-plus.webp';
+import immunoskanImage from '../assets/products/immuno-skan.webp';
+import kristoneImage from '../assets/products/kristone.webp';
+import kufcheImage from '../assets/products/kufche.webp';
+import ladooImage from '../assets/products/ladoo.webp';
+import nefrotezImage from '../assets/products/nefrotez.webp';
 import rassSanjeevniImage from '../assets/products/rass-sanjeevni.JPG';
-import relivitImage from '../assets/products/relivit.jpeg';
-import skamazinImage from '../assets/products/skamazin.jpeg';
-import stocleanGImage from '../assets/products/stoclean-g.jpeg';
-import supercountImage from '../assets/products/supercount.jpeg';
+import relivitImage from '../assets/products/relivit.webp';
+import skamazinImage from '../assets/products/skamazin.webp';
+import stocleanGImage from '../assets/products/stoclean-g.webp';
+import supercountImage from '../assets/products/supercount.webp';
 import urifitImage from '../assets/products/urifit.JPG';
-import wumacareCapImage from '../assets/products/wumacare-cap.jpeg';
+import wumacareCapImage from '../assets/products/wumacare-cap.webp';
 import wumacareTonicImage from '../assets/products/wumacare-tonic.JPG';
-import zepileCapImage from '../assets/products/zepile-cap.jpeg';
-import zingCapImage from '../assets/products/zing-cap.jpeg';
+import zepileCapImage from '../assets/products/zepile-cap.webp';
+import zingCapImage from '../assets/products/zing-cap.webp';
 import zingImage from '../assets/products/zing.JPG';
-import zodsafeCapImage from '../assets/products/zodsafe-cap.jpeg';
-import zodsafeOilImage from '../assets/products/zodsafe-oil.jpeg';
+import zodsafeCapImage from '../assets/products/zodsafe-cap.webp';
+import zodsafeOilImage from '../assets/products/zodsafe-oil.webp';
 import zodsafeImage from '../assets/products/zodsafe.JPG';
 
 const WHATSAPP_NUMBER = '918091909991';
@@ -137,7 +137,7 @@ function ProductImage({ image, name, category }) {
 
   return (
     <div className="catalogue-demo-image catalogue-real-image">
-      <img src={image} alt={name} loading="lazy" />
+      <img src={image} alt={name} loading="lazy" decoding="async" />
     </div>
   );
 }
@@ -164,7 +164,7 @@ export default function Products() {
       nextParams.delete('search');
     }
 
-    setSearchParams(nextParams, { replace: true });
+   setSearchParams(nextParams, { replace: true });
   };
 
   const filteredProducts = useMemo(() => {

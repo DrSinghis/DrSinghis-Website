@@ -32,7 +32,7 @@ export default function About() {
 
         <p className="section-intro">
           For nearly three decades, Dr. Singhi’s has focused on bringing
-          Ayurvedic wellness products into everyday life, with care for the
+          Ayurvedic general & wellness products into everyday life, with care for the
           process, the product, and the people we serve.
         </p>
       </section>
