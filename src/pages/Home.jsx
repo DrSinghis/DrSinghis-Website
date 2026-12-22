@@ -8,6 +8,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Sparkles,
+  ShoppingCart,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import '../styles.css';
@@ -15,6 +16,7 @@ import '../styles.css';
 import productImage from '../assets/refit-forte.png';
 
 import stocleanGImage from '../assets/products/stoclean-g.webp';
+import manufacturingImage from '../assets/manufacturing-quality.png';
 import acticlearImage from '../assets/products/acticlear.webp';
 import ayurkamaImage from '../assets/products/ayurkama.webp';
 import actiskanImage from '../assets/products/actiskan.webp';
@@ -59,97 +61,46 @@ const ingredients = [
 ];
 
 const featuredProducts = [
+
   {
+
     name: 'REFIT FORTE',
-    category: 'Featured Product',
+
+    category: 'AYURVEDIC WELLNESS FORMULATION',
+
     image: productImage,
+
     search: 'REFIT FORTE',
+
+   description: "Every REFiT FORTE capsule reflects our commitment to thoughtful Ayurvedic preparation, careful attention to detail, and a process where quality is never rushed. Because we believe that good things take time.",
+
+    eyebrow: 'TRADITIONAL KNOWLEDGE. THOUGHTFUL WELLNESS.',
+
   },
+
   {
+
     name: 'STOCLEAN-G',
-    category: 'Product Collection',
+
+    category: 'AYURVEDIC HEALTHCARE FORMULATION',
+
     image: stocleanGImage,
+
     search: 'stoclean',
+
+    description:
+
+      "A thoughtfully formulated natural fibre-based laxative designed to support bowel regularity, with a non-habit-forming formulation. A considered approach to digestive wellness for occasional and persistent constipation.",
+
+    eyebrow: 'ROOTED IN AYURVEDIC TRADITION.',
+
   },
-  {
-    name: 'Acticlear',
-    category: 'Product Collection',
-    image: acticlearImage,
-    search: 'Acticlear',
-  },
-  {
-    name: 'Ayurkama',
-    category: 'Product Collection',
-    image: ayurkamaImage,
-    search: 'Ayurkama',
-  },
-  {
-    name: 'Actiskan',
-    category: 'Product Collection',
-    image: actiskanImage,
-    search: 'Actiskan',
-  },
-  {
-    name: 'Dynacare',
-    category: 'Product Collection',
-    image: dynacareTonicImage,
-    search: 'Dynacare',
-  },
-  {
-    name: 'Femoliv',
-    category: 'Product Collection',
-    image: femolivDsImage,
-    search: 'Femoliv',
-  },
-  {
-    name: 'Immunoskan',
-    category: 'Product Collection',
-    image: immunoskanImage,
-    search: 'Immunoskan',
-  },
-  {
-    name: 'Kristone',
-    category: 'Product Collection',
-    image: kristoneImage,
-    search: 'Kristone',
-  },
-  {
-    name: 'Relivit',
-    category: 'Product Collection',
-    image: relivitImage,
-    search: 'Relivit',
-  },
-  {
-    name: 'Supercount',
-    category: 'Product Collection',
-    image: supercountImage,
-    search: 'Supercount',
-  },
-  {
-    name: 'Urifit',
-    category: 'Product Collection',
-    image: urifitImage,
-    search: 'Urifit',
-  },
-  {
-    name: 'Wumacare',
-    category: 'Product Collection',
-    image: wumacareTonicImage,
-    search: 'Wumacare',
-  },
-  {
-    name: 'Zing',
-    category: 'Product Collection',
-    image: zingImage,
-    search: 'Zing',
-  },
+
 ];
 
 const homeFeaturedProducts = [
   featuredProducts[0],
-  featuredProducts[1],
-  featuredProducts[2],
-  featuredProducts[3],
+  featuredProducts[1]
 ];
 
 function Home() {
@@ -190,49 +141,54 @@ function Home() {
 
       {/* HERO */}
       <section className="home-hero home-hero-with-slideshow premium-hero">
-        <div className="home-hero-content premium-hero-content">
-          <div className="premium-eyebrow">
-            <span className="premium-eyebrow-line" />
-            AYURVEDIC HEALTHCARE
-          </div>
+        <div
+  className="home-hero-content premium-hero-content"
+  key={currentProduct.name}
+>
+  <div className="premium-eyebrow">
+    <span className="premium-eyebrow-line" />
+    {currentProduct.eyebrow}
+  </div>
 
-          <h1 className="premium-hero-title">
-            Rooted in Tradition.
-            <br />
-            <em>Focused on Wellness.</em>
-          </h1>
+  <h1 className="premium-hero-title">
+    Discover
+    <br />
+    <em>{currentProduct.name}</em>
+  </h1>
 
-          <p className="home-hero-description">
-            Discover Dr. Singhi's range of Ayurvedic healthcare products,
-            inspired by traditional knowledge and a commitment to quality.
-          </p>
+  <p className="home-hero-description">
+    {currentProduct.description}
+  </p>
 
-          <div className="home-hero-actions">
-            <Link to="/products" className="btn btn-primary">
-              Explore Products <ArrowRight size={18} />
-            </Link>
+  <div className="home-hero-actions">
+    <Link
+      to={`/products?search=${encodeURIComponent(currentProduct.search)}`}
+      className="btn btn-primary"
+    >
+      Explore {currentProduct.name} <ArrowRight size={18} />
+    </Link>
 
-            <a
-              href={whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-secondary"
-            >
-              <MessageCircle size={17} />
-              Get in Touch
-            </a>
-          </div>
+    <a
+      href={whatsappLink}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="btn btn-secondary"
+    >
+      <ShoppingCart size={20} />
+      Order Now
+    </a>
+  </div>
 
-          <div className="premium-hero-note">
-            <span className="premium-hero-note-icon">
-              <Leaf size={19} />
-            </span>
-            <span>
-              <strong>Inspired by Ayurvedic Tradition</strong>
-              <small>Discover the Dr. Singhi's product range</small>
-            </span>
-          </div>
-        </div>
+  <div className="premium-hero-note">
+    <span className="premium-hero-note-icon">
+      <Leaf size={19} />
+    </span>
+    <span>
+      <strong>{currentProduct.category}</strong>
+      <small>Explore the Dr. Singhi's product range</small>
+    </span>
+  </div>
+</div>
 
         {/* PRODUCT SLIDESHOW */}
         <div
@@ -249,7 +205,7 @@ function Home() {
         >
           <div className="home-showcase-topline">
             <span className="home-showcase-dot" />
-            <span>EXPLORE OUR COLLECTION</span>
+            <span>Hot Selling Products</span>
           </div>
 
           <div className="home-showcase-stage">
@@ -369,50 +325,89 @@ function Home() {
 </div>
       </section>
 
-      {/* FEATURED PRODUCTS */}
-      <section className="home-product-collection section-padding">
-        <div className="section-heading">
-          <p className="eyebrow centered">EXPLORE DR. SINGHI'S</p>
-          <h2>
-            Discover Our <em>Products</em>
-          </h2>
-          <p className="section-intro">
-            Explore a selection from our Ayurvedic healthcare product range.
-          </p>
-        </div>
+      {/* BRAND TRUST & MANUFACTURING SECTION */}
+<section className="home-brand-experience">
 
-        <div className="home-featured-grid">
-          {homeFeaturedProducts.map((product) => (
-            <article className="home-product-card" key={product.name}>
-              <Link
-                to={`/products?search=${encodeURIComponent(product.search)}`}
-                className="home-product-card-image"
-                aria-label={`View ${product.name}`}
-              >
-                <img src={product.image} alt={product.name} loading="lazy" />
-              </Link>
+  {/* MAIN BRAND HEADING */}
+  <div className="brand-experience-heading">
+    <div className="brand-experience-eyebrow">
+      <span />
+      THE DR. SINGHI'S RANGE
+      <span />
+    </div>
 
-              <div className="home-product-card-content">
-                <p className="home-product-card-label">DR. SINGHI'S</p>
-                <h3>{product.name}</h3>
+    <h2>
+      Wellness, Rooted in <em>Trust.</em>
+    </h2>
 
-                <Link
-                  to={`/products?search=${encodeURIComponent(product.search)}`}
-                  className="home-product-card-link"
-                >
-                  View Product <ArrowRight size={16} />
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
+    <p>
+      Thoughtfully developed Ayurvedic formulations,
+      guided by a legacy of care since 1996.
+    </p>
+  </div>
 
-        <div className="home-collection-action">
-          <Link to="/products" className="btn btn-primary">
-            Explore All Products <ArrowRight size={18} />
-          </Link>
-        </div>
-      </section>
+  {/* TRUST STATISTICS */}
+  <div className="brand-trust-stats">
+
+    <div className="brand-trust-stat">
+      <h3>Lakhs+</h3>
+      <p>Customers Across India</p>
+    </div>
+
+    <div className="brand-trust-divider" />
+
+    <div className="brand-trust-stat">
+      <h3>700+</h3>
+      <p>Doctors Approved the Formulations</p>
+    </div>
+
+    <div className="brand-trust-divider" />
+
+    <div className="brand-trust-stat">
+      <h3>Since 1996</h3>
+      <p>A Legacy of Ayurvedic Care</p>
+    </div>
+
+  </div>
+
+  {/* MANUFACTURING FEATURE */}
+  <div className="brand-quality-feature">
+
+    <div className="brand-quality-content">
+
+      <p className="eyebrow">OUR COMMITMENT TO QUALITY</p>
+
+      <h2>
+        Made with Care.
+        <br />
+        <em>Guided by Quality.</em>
+      </h2>
+
+      <div className="brand-quality-line" />
+
+      <p>
+        At Dr. Singhi's, every formulation is carefully developed,
+        manufactured in-house and subjected to consistent quality
+        checks at every stage.
+      </p>
+
+      <Link to="/products" className="btn btn-primary">
+        Explore Our Product Range
+        <ArrowRight size={19} />
+      </Link>
+
+    </div>
+
+    <div className="brand-quality-image">
+      <img
+        src={manufacturingImage}
+        alt="Ayurvedic medicine manufacturing and quality process"
+      />
+    </div>
+
+  </div>
+
+</section>
 
       {/* INGREDIENTS CAROUSEL */}
       <section className="home-ingredients ingredients section-padding">
