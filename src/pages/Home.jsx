@@ -9,6 +9,7 @@ import {
   ChevronRight,
   Sparkles,
   ShoppingCart,
+  Mail,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import '../styles.css';
@@ -74,7 +75,7 @@ const featuredProducts = [
 
    description: "Every REFiT FORTE capsule reflects our commitment to thoughtful Ayurvedic preparation, careful attention to detail, and a process where quality is never rushed. Because we believe that good things take time.",
 
-    eyebrow: 'TRADITIONAL KNOWLEDGE. THOUGHTFUL WELLNESS.',
+    eyebrow: 'A STEP TOWARDS WELLNESS.',
 
   },
 
@@ -92,7 +93,7 @@ const featuredProducts = [
 
       "A thoughtfully formulated natural fibre-based laxative designed to support bowel regularity, with a non-habit-forming formulation. A considered approach to digestive wellness for occasional and persistent constipation.",
 
-    eyebrow: 'ROOTED IN AYURVEDIC TRADITION.',
+    eyebrow: 'A STEP TOWARDS WELLNESS.',
 
   },
 
@@ -179,7 +180,7 @@ function Home() {
     </a>
   </div>
 
-  <div className="premium-hero-note">
+  {/* <div className="premium-hero-note">
     <span className="premium-hero-note-icon">
       <Leaf size={19} />
     </span>
@@ -187,7 +188,7 @@ function Home() {
       <strong>{currentProduct.category}</strong>
       <small>Explore the Dr. Singhi's product range</small>
     </span>
-  </div>
+  </div> */}
 </div>
 
         {/* PRODUCT SLIDESHOW */}
@@ -332,12 +333,12 @@ function Home() {
   <div className="brand-experience-heading">
     <div className="brand-experience-eyebrow">
       <span />
-      THE DR. SINGHI'S RANGE
+      WE AT DR. SINGHI'S
       <span />
     </div>
 
     <h2>
-      Wellness, Rooted in <em>Trust.</em>
+     Wellness, Rooted in <em>Trust.</em>
     </h2>
 
     <p>
@@ -351,7 +352,7 @@ function Home() {
 
     <div className="brand-trust-stat">
       <h3>Lakhs+</h3>
-      <p>Customers Across India</p>
+      <p>Customers Across World</p>
     </div>
 
     <div className="brand-trust-divider" />
@@ -371,7 +372,7 @@ function Home() {
   </div>
 
   {/* MANUFACTURING FEATURE */}
-  <div className="brand-quality-feature">
+  {/* <div className="brand-quality-feature">
 
     <div className="brand-quality-content">
 
@@ -391,21 +392,77 @@ function Home() {
         checks at every stage.
       </p>
 
-      <Link to="/products" className="btn btn-primary">
-        Explore Our Product Range
-        <ArrowRight size={19} />
-      </Link>
+     <Link
+  to="/products"
+  className="btn btn-primary"
+  onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' })}>
+  Explore Our Product Range
+  <ArrowRight size={19} />
+</Link>
 
+    </div> */}
+    {/* MANUFACTURING FEATURE */}
+<div className="brand-quality-feature">
+
+  {/* LEFT SIDE — CONTENT */}
+  <div className="brand-quality-content manufacturing-content">
+
+    <p className="eyebrow">OUR JOURNEY • SINCE 1996</p>
+
+    <h2>
+      Made with Care.
+      <br />
+      <em>Guided by Quality.</em>
+    </h2>
+
+    <div className="brand-quality-line" />
+
+    <p>
+      Since 1996, Dr. Singhi's has brought together Ayurvedic
+      knowledge and thoughtful formulation. With in-house
+      manufacturing across two production units, we are committed
+      to consistency, care and quality at every stage.
+    </p>
+
+    <div className="manufacturing-stats">
+      {/* <div>
+        <strong>1996</strong>
+        <span>Established</span>
+      </div> */}
+
+      <div>
+        <strong>02</strong>
+        <span>Production Units</span>
+      </div>
+
+      <div>
+        <strong>30+</strong>
+        <span>Products</span>
+      </div>
     </div>
 
-    <div className="brand-quality-image">
-      <img
-        src={manufacturingImage}
-        alt="Ayurvedic medicine manufacturing and quality process"
-      />
-    </div>
+    <Link
+      to="/products"
+      className="btn btn-primary"
+      onClick={() =>
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+      }
+    >
+      Explore Our Product Range
+      <ArrowRight size={19} />
+    </Link>
 
   </div>
+
+  {/* RIGHT SIDE — MANUFACTURING IMAGE */}
+  <div className="brand-quality-image">
+    <img
+      src={manufacturingImage}
+      alt="Dr. Singhi's Ayurvedic medicine manufacturing facility"
+    />
+  </div>
+
+</div>
 
 </section>
 
@@ -445,49 +502,49 @@ function Home() {
         </p>
       </section>
 
-      {/* COMPANY HERITAGE */}
-      <section className="home-about section-padding premium-heritage">
-        <div className="home-about-content">
-          <p className="eyebrow">OUR JOURNEY</p>
+      {/* COMPANY HERITAGE
+      // <section className="home-about section-padding premium-heritage">
+      //   <div className="home-about-content">
+      //     <p className="eyebrow">OUR JOURNEY</p>
 
-          <h2>
-            A Legacy of Ayurveda
-            <br />
-            <em>Since 1996</em>
-          </h2>
+      //     <h2>
+      //       A Legacy of Ayurveda
+      //       <br />
+      //       <em>Since 1996</em>
+      //     </h2>
 
-          <p>
-            Dr. Singhi's brings together an appreciation for Ayurvedic
-            traditions and a commitment to its product range.
-          </p>
+      //     <p>
+      //       Dr. Singhi's brings together an appreciation for Ayurvedic
+      //       traditions and a commitment to its product range.
+      //     </p>
 
-          <p>
-            Discover our company, our products and the story behind
-            the Dr. Singhi's name.
-          </p>
+      //     <p>
+      //       Discover our company, our products and the story behind
+      //       the Dr. Singhi's name.
+      //     </p>
 
-          <Link to="/about" className="btn btn-primary">
-            Discover Our Story <ArrowRight size={18} />
-          </Link>
-        </div>
+      //     <Link to="/about" className="btn btn-primary">
+      //       Discover Our Story <ArrowRight size={18} />
+      //     </Link>
+      //   </div>
 
-        <div className="home-about-stats">
-          <div className="home-stat-card">
-            <span className="home-stat-number">1996</span>
-            <span className="home-stat-label">Established</span>
-          </div>
+      //   <div className="home-about-stats">
+      //     <div className="home-stat-card">
+      //       <span className="home-stat-number">1996</span>
+      //       <span className="home-stat-label">Established</span>
+      //     </div>
 
-          <div className="home-stat-card">
-            <span className="home-stat-number">02</span>
-            <span className="home-stat-label">Production Units</span>
-          </div>
+      //     <div className="home-stat-card">
+      //       <span className="home-stat-number">02</span>
+      //       <span className="home-stat-label">Production Units</span>
+      //     </div>
 
-          <div className="home-stat-card">
-            <span className="home-stat-number">30+</span>
-            <span className="home-stat-label">Products in Our Range</span>
-          </div>
-        </div>
-      </section>
+      //     <div className="home-stat-card">
+      //       <span className="home-stat-number">30+</span>
+      //       <span className="home-stat-label">Products in Our Range</span>
+      //     </div>
+      //   </div>
+      // </section> */}
 
       {/* FINAL ENQUIRY CTA */}
       <section className="home-contact-cta premium-contact-cta">
@@ -504,8 +561,40 @@ function Home() {
             Have questions about our products? Connect with our team
             for product information and enquiries.
           </p>
+          <div className="home-contact-actions-wrapper">
 
-          <div className="home-contact-actions">
+  {/* FIRST ROW — EXPLORE PRODUCTS */}
+  <div className="home-contact-primary-action">
+    <Link to="/products" className="btn btn-light">
+      Explore Products <ArrowRight size={18} />
+    </Link>
+  </div>
+
+  {/* SECOND ROW — EMAIL + WHATSAPP */}
+  <div className="home-contact-actions">
+
+    <a
+      href="mailto:info@drsinghis.com"
+      className="btn btn-light home-contact-email"
+    >
+      <Mail size={19} />
+      info@drsinghis.com
+    </a>
+
+    <a
+      href={whatsappLink}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="btn btn-primary home-whatsapp-btn"
+    >
+      <MessageCircle size={19} />
+      Enquire on WhatsApp
+    </a>
+
+  </div>
+</div>
+
+          {/* <div className="home-contact-actions">
             <Link to="/products" className="btn btn-light">
               Explore Products <ArrowRight size={18} />
             </Link>
@@ -519,7 +608,7 @@ function Home() {
               <MessageCircle size={19} />
               Enquire on WhatsApp
             </a>
-          </div>
+          </div> */}
         </div>
       </section>
     </main>

@@ -1,4 +1,6 @@
 import React from 'react';
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 import Navbar from './components/Navbar.jsx';
@@ -10,10 +12,20 @@ import About from './pages/About.jsx';
 import Contact from './pages/Contact.jsx';
 
 import './styles.css';
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+}
 
 export default function App() {
   return (
     <BrowserRouter>
+    <ScrollToTop />
       <Navbar />
 
       <Routes>
