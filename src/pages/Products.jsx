@@ -1,10 +1,15 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { useSearchParams } from 'react-router-dom';
 import {
   Search,
   MessageCircle,
   Package,
   ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  X,
+  ZoomIn,
 } from 'lucide-react';
 
 import refitForteImage from '../assets/refit-forte.png';
@@ -43,6 +48,9 @@ import zingImage from '../assets/products/zing.JPG';
 import zodsafeCapImage from '../assets/products/zodsafe-cap.webp';
 import zodsafeOilImage from '../assets/products/zodsafe-oil.webp';
 import zodsafeImage from '../assets/products/zodsafe.JPG';
+import refitForteImage1 from '../assets/products/acticlear-oil.webp';
+import refitForteImage2 from '../assets/refit-forte.png';
+import refitForteImage3 from '../assets/refit-forte.png';
 
 const WHATSAPP_NUMBER = '918091909991';
 
@@ -104,8 +112,8 @@ const products = [
   { name: 'Zodsafe capsule', unit: '10 strip', mrp: 180, dosage: 'As directed by physician', description: 'Ayurvedic capsule', category: 'Tablets & Capsules', image: zodsafeCapImage },
   { name: 'Zodsafe capsule', unit: '30 cap', mrp: 270, dosage: 'As directed by physician', description: 'Ayurvedic capsule', category: 'Tablets & Capsules', image: zodsafeCapImage },
   { name: 'Zepile capsule', unit: '30 cap', mrp: 270, dosage: 'As directed by physician', description: 'Ayurvedic capsule', category: 'Tablets & Capsules', image: zepileCapImage },
-  {name: 'REFIT FORTE',unit: '30 cap',mrp: 2999,dosage: 'As directed by physician',description: 'Ayurvedic wellness product',category: 'Other Products',image: refitForteImage,
-  },
+  {name: 'REFIT FORTE',unit: '30 cap',mrp: 1499,dosage: 'As directed by physician',description: 'Ayurvedic wellness product',category: 'Other Products',images: [refitForteImage1,refitForteImage2,refitForteImage3,],
+},
 ];
 
 const categories = [
@@ -117,28 +125,196 @@ const categories = [
   'Other Products',
 ];
 
-function ProductImage({ image, name, category }) {
-  if (!image) {
+function ProductImage({ images = [], name }) {
+  const validImages = images.filter(Boolean);
+
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isZoomed, setIsZoomed] = useState(false);
+
+  const touchStartX = useRef(null);
+
+  const totalImages = validImages.length;
+  const hasMultipleImages = totalImages > 1;
+
+  const nextImage = () => {
+    if (!hasMultipleImages) return;
+
+    setActiveIndex((current) => (current + 1) % totalImages);
+  };
+
+  const previousImage = () => {
+    if (!hasMultipleImages) return;
+
+    setActiveIndex(
+      (current) => (current - 1 + totalImages) % totalImages
+    );
+  };
+
+  const handleTouchStart = (event) => {
+    touchStartX.current = event.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (event) => {
+    if (touchStartX.current === null) return;
+
+    const difference =
+      touchStartX.current - event.changedTouches[0].clientX;
+
+    if (Math.abs(difference) > 45) {
+      if (difference > 0) nextImage();
+      else previousImage();
+    }
+
+    touchStartX.current = null;
+  };
+
+  useEffect(() => {
+    if (!isZoomed) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setIsZoomed(false);
+      if (event.key === 'ArrowRight') nextImage();
+      if (event.key === 'ArrowLeft') previousImage();
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isZoomed, totalImages]);
+
+  if (!totalImages) {
     return (
-      <div className="catalogue-demo-image" role="img" aria-label={`${name} product image unavailable`}>
-        <div className="demo-package">
-          <div className="demo-package-cap" />
-          <div className="demo-package-label">
-            <span className="demo-brand">DR. SINGHI'S</span>
-            <span className="demo-leaf">✦</span>
-            <strong>{name}</strong>
-            <small>{category}</small>
-          </div>
-        </div>
-        <span className="demo-image-note">IMAGE COMING SOON</span>
+      <div className="catalogue-demo-image">
+        <Package size={42} />
+        <span>{name}</span>
       </div>
     );
   }
 
   return (
-    <div className="catalogue-demo-image catalogue-real-image">
-      <img src={image} alt={name} loading="lazy" decoding="async" />
-    </div>
+    <>
+      <div
+        className="product-gallery catalogue-demo-image catalogue-real-image"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
+        <button
+          type="button"
+          className="product-gallery-main"
+          onClick={() => setIsZoomed(true)}
+          aria-label={`Zoom image of ${name}`}
+        >
+          <img
+            src={validImages[activeIndex]}
+            alt={`${name} - Image ${activeIndex + 1}`}
+            loading="lazy"
+            decoding="async"
+          />
+
+          <span className="product-zoom-hint">
+            <ZoomIn size={15} />
+          </span>
+        </button>
+
+        {hasMultipleImages && (
+          <>
+            <button
+              type="button"
+              className="product-gallery-arrow product-gallery-prev"
+              onClick={previousImage}
+              aria-label="Previous image"
+            >
+              <ChevronLeft size={20} />
+            </button>
+
+            <button
+              type="button"
+              className="product-gallery-arrow product-gallery-next"
+              onClick={nextImage}
+              aria-label="Next image"
+            >
+              <ChevronRight size={20} />
+            </button>
+
+            <div className="product-gallery-dots">
+              {validImages.map((_, index) => (
+                <button
+                  key={index}
+                  type="button"
+                  className={index === activeIndex ? 'active' : ''}
+                  onClick={() => setActiveIndex(index)}
+                  aria-label={`View image ${index + 1}`}
+                />
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+
+      {isZoomed &&
+        createPortal(
+          <div
+            className="product-lightbox"
+            onClick={() => setIsZoomed(false)}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          >
+            <button
+              type="button"
+              className="product-lightbox-close"
+              onClick={() => setIsZoomed(false)}
+              aria-label="Close image"
+            >
+              <X size={26} />
+            </button>
+
+            {hasMultipleImages && (
+              <button
+                type="button"
+                className="product-lightbox-arrow product-lightbox-prev"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  previousImage();
+                }}
+                aria-label="Previous image"
+              >
+                <ChevronLeft size={30} />
+              </button>
+            )}
+
+            <img
+              src={validImages[activeIndex]}
+              alt={`${name} - Image ${activeIndex + 1}`}
+              onClick={(event) => event.stopPropagation()}
+            />
+
+            {hasMultipleImages && (
+              <button
+                type="button"
+                className="product-lightbox-arrow product-lightbox-next"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  nextImage();
+                }}
+                aria-label="Next image"
+              >
+                <ChevronRight size={30} />
+              </button>
+            )}
+
+            <span className="product-lightbox-count">
+              {activeIndex + 1} / {totalImages}
+            </span>
+          </div>,
+          document.body
+        )}
+    </>
   );
 }
 
@@ -256,11 +432,10 @@ export default function Products() {
               className="catalogue-card"
               key={`${product.name}-${product.unit}-${index}`}
             >
-              <ProductImage
-                image={product.image}
-                name={product.name}
-                category={product.category}
-              />
+             <ProductImage
+  images={product.images || (product.image ? [product.image] : [])}
+  name={product.name}
+/>
 
               <div className="catalogue-card-content">
                 <span className="catalogue-card-category">
